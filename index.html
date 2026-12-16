@@ -453,7 +453,9 @@ resetBtn.addEventListener(
 "click",
 ()=>{
 
-    localStorage.clear();
+    for (const key of ["clicks", "colors", "username", "theme"]) {
+        localStorage.removeItem(key);
+    }
 
     location.reload();
 
@@ -483,9 +485,7 @@ document.addEventListener(
 
         e.preventDefault();
 
-        document.body.classList.toggle(
-            "dark"
-        );
+        themeBtn.click();
 
         log(
             "Theme changed using shortcut"
