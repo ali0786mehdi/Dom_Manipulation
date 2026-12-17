@@ -62,7 +62,7 @@ input{
     width:250px;
     border-radius:10px;
     border:none;
-    outline:none;
+    
 }
 
 button{
@@ -102,7 +102,8 @@ button{
     display:flex;
     justify-content:center;
     align-items:center;
-    background:white;
+    background:var(--card);
+    color:var(--text);
     cursor:pointer;
     transition:.3s;
     font-weight:bold;
@@ -142,6 +143,7 @@ button{
 
 <input
 id="nameInput"
+aria-label="Your name"
 placeholder="Enter your name"
 />
 
@@ -286,7 +288,7 @@ function createBoxes(){
     colors.forEach(color=>{
 
         const div =
-        document.createElement("div");
+        document.createElement("button");
 
         div.classList.add("box");
 
@@ -303,6 +305,11 @@ function createBoxes(){
 }
 
 createBoxes();
+
+if (state.username) {
+    nameInput.value = state.username;
+    greeting.textContent = `Welcome ${state.username} 🚀`;
+}
 
 /* LOGGING SYSTEM */
 
@@ -346,8 +353,7 @@ boxContainer.addEventListener("click",(e)=>{
     e.target.style.background =
     color;
 
-    e.target.style.color =
-    "white";
+    e.target.style.color = ["orange", "pink", "gold", "red"].includes(color) ? "black" : "white";
 
     e.target.classList.add("animate");
 
@@ -414,7 +420,7 @@ greetBtn.addEventListener(
     updateStats();
 
     log(
-        `${name} logged in`
+        `Greeted ${name}`
     );
 
 }
@@ -495,39 +501,9 @@ document.addEventListener(
 }
 );
 
-/* DEBOUNCING */
-
-function debounce(
-callback,
-delay
-){
-
-    let timer;
-
-    return (...args)=>{
-
-        clearTimeout(timer);
-
-        timer =
-        setTimeout(
-            ()=>callback(...args),
-            delay
-        );
-
-    };
-}
-
-nameInput.addEventListener(
-"input",
-debounce((e)=>{
-
-    console.log(
-        "Typing:",
-        e.target.value
-    );
-
-},500)
-);
+nameInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") greetBtn.click();
+});
 
 </script>
 
